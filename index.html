@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CourseForge — No-Code платформа для корпоративных академий</title>
+    <style>
+        /* Базовые стили и сброс */
+        :root {
+            --primary-color: #4361ee;
+            --secondary-color: #3f37c9;
+            --accent-color: #4cc9f0;
+            --text-dark: #2b2d42;
+            --text-light: #8d99ae;
+            --background-light: #f8f9fa;
+            --white: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Кнопки */
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background-color: var(--primary-color);
+            color: var(--white);
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background-color: var(--secondary-color);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid var(--primary-color);
+            color: var(--primary-color);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--primary-color);
+            color: var(--white);
+        }
+
+        /* Шапка */
+        header {
+            background-color: var(--white);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-left: 30px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+
+        /* Hero секция */
+        .hero {
+            background: linear-gradient(135deg, #4361ee 0%, #4cc9f0 100%);
+            color: var(--white);
+            padding: 160px 0 100px 0;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+
+        /* Секции */
+        section {
+            padding: 80px 0;
+        }
+
+        section h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+            color: var(--text-dark);
+        }
+
+        .problem, .usp {
+            background-color: var(--background-light);
+        }
+
+        /* Вкладки функционала */
+        .tabs {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .tab-headers {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 30px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .tab-header {
+            padding: 15px 30px;
+            cursor: pointer;
+            font-weight: 600;
+            border-bottom: 3px solid transparent;
+        }
+
+.tab-header.active {
+            border-bottom: 3px solid var(--primary-color);
+            color: var(--primary-color);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .tab-content ul {
+            list-style-type: none;
+        }
+
+        .tab-content li {
+            margin-bottom: 15px;
+            padding-left: 30px;
+            position: relative;
+        }
+
+        .tab-content li:before {
+            content: "✓";
+            color: var(--primary-color);
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+
+        /* Карточки тарифов */
+        .pricing-cards {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .pricing-card {
+            background-color: var(--white);
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            padding: 40px 30px;
+            text-align: center;
+            flex: 1;
+            min-width: 250px;
+            max-width: 350px;
+            transition: transform 0.3s ease;
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .pricing-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+
+        .price {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+
+        .price span {
+            font-size: 1rem;
+            color: var(--text-light);
+        }
+
+        .pricing-card ul {
+            list-style: none;
+            margin-bottom: 30px;
+        }
+
+        .pricing-card li {
+            margin-bottom: 10px;
+            padding: 5px 0;
+        }
+
+        /* Футер */
+        footer {
+            background-color: var(--text-dark);
+            color: var(--white);
+            padding: 50px 0 20px;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+
+        .footer-section {
+            flex: 1;
+            min-width: 250px;
+            margin-bottom: 30px;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+    </style>
+</head>
+<body>
+    <!-- Шапка и навигация -->
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">CourseForge</div>
+                <ul class="nav-links">
+                    <li><a href="#problem">Проблема</a></li>
+                    <li><a href="#solution">Решение</a></li>
+                    <li><a href="#features">Функционал</a></li>
+                    <li><a href="#usp">Преимущества</a></li>
+                    <li><a href="#pricing">Тарифы</a></li>
+                    <li><a href="#" class="btn">Начать бесплатно</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero секция -->
+    <section class="hero">
+        <div class="container">
+            <h1>Корпоративная академия без программистов</h1>
+            <p>Создайте свою систему обучения сотрудников за несколько дней с помощью No-Code платформы CourseForge. Экономьте время, деньги и растите быстрее.</p>
+            <a href="#" class="btn">Попробовать бесплатно 14 дней</a>
+        </div>
+    </section>
+
+    <!-- Проблема -->
+    <section id="problem" class="problem">
+        <div class="container">
+            <h2>Знакомые проблемы?</h2>
+            <div style="max-width: 800px; margin: 0 auto;">
+
+<p style="text-align: center; font-size: 1.1rem; margin-bottom: 40px;">Обучение сотрудников в хаосе мессенджеров, почты и бумажных носителей приводит к прямым финансовым потерям.</p>
+                <ul style="list-style-type: none;">
+                    <li style="margin-bottom: 15px; padding-left: 30px; position: relative;">✓ <strong>Низкое качество онбординга:</strong> новые сотрудники долго входят в курс дела.</li>
+                    <li style="margin-bottom: 15px; padding-left: 30px; position: relative;">✓ <strong>Несоблюдение стандартов:</strong> каждый работает по-своему, нет единой базы знаний.</li>
+                    <li style="margin-bottom: 15px; padding-left: 30px; position: relative;">✓ <strong>Невозможно отследить прогресс:</strong> кто прошел обучение, а кто нет — загадка.</li>
+                    <li style="margin-bottom: 15px; padding-left: 30px; position: relative;">✓ <strong>Дорогие и сложные LMS:</strong> не по карману малому и среднему бизнесу.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Решение -->
+    <section id="solution">
+        <div class="container">
+            <h2>Наше решение</h2>
+            <div style="text-align: center; max-width: 900px; margin: 0 auto;">
+                <p style="font-size: 1.3rem; margin-bottom: 30px;"><strong>CourseForge</strong> — это облачная No-Code платформа, которая позволяет любой компании без программистов создать свою собственную, полностью кастомизированную «академию» или учебный портал.</p>
+                <img src="https://via.placeholder.com/900x500.png?text=Интерфейс+CourseForge+-+Конструктор+Курсов" alt="Интерфейс конструктора курсов CourseForge" style="width: 100%; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
+            </div>
+        </div>
+    </section>
+
+    <!-- Функционал -->
+    <section id="features" class="problem">
+        <div class="container">
+            <h2>Функционал для всех ролей</h2>
+            <div class="tabs">
+                <div class="tab-headers">
+                    <div class="tab-header active" data-tab="admin">Для Администратора / HR</div>
+                    <div class="tab-header" data-tab="student">Для Сотрудника</div>
+                </div>
+                <div class="tab-content active" id="admin-content">
+                    <ul>
+                        <li><strong>Конструктор курсов:</strong> Drag-and-drop интерфейс. Добавляйте модули, уроки, текст, видео, PDF и тесты.</li>
+                        <li><strong>Управление студентами:</strong> Легко добавляйте сотрудников, назначайте курсы, отслеживайте прогресс по компании.</li>
+                        <li><strong>Конструктор сертификатов:</strong> Визуальный редактор шаблонов. Сертификаты генерируются автоматически.</li>
+                        <li><strong>Аналитика и Дашборд:</strong> Статистика по прохождению, средние результаты, время обучения.</li>
+                    </ul>
+                </div>
+                <div class="tab-content" id="student-content">
+                    <ul>
+                        <li><strong>Личный кабинет:</strong> Все назначенные курсы в одном месте. Четкая и простая навигация.</li>
+                        <li><strong>Трекер прогресса:</strong> Наглядное отображение статуса («пройдено 3 из 5 уроков»).</li>
+                        <li><strong>Интерактивное обучение:</strong> Удобный плеер для видео, встроенные тесты и задания.</li>
+                        <li><strong>Автоматический сертификат:</strong> Получайте сертификат в личном кабинете и на почту после успешного окончания курса.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- УТП -->
+    <section id="usp">
+        <div class="container">
+            <h2>Почему CourseForge?</h2>
+
+<div class="pricing-cards">
+                <div class="pricing-card">
+                    <h3>🚀 Скорость и Экономия</h3>
+                    <p>Запустите свою академию за дни, а не месяцы. Экономьте до 60% по сравнению с разработкой с нуля.</p>
+                </div>
+                <div class="pricing-card">
+                    <h3>🧩 Бизнес-логика без кода</h3>
+                    <p>Вся автоматизация — назначение, контроль, выдача сертификатов — настраивается визуально.</p>
+                </div>
+                <div class="pricing-card">
+                    <h3>📊 Порядок и Контроль</h3>
+                    <p>Все материалы и отчеты в одном месте. Повышайте эффективность HR и руководства.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Тарифы -->
+    <section id="pricing">
+        <div class="container">
+            <h2>Тарифные планы</h2>
+            <div class="pricing-cards">
+                <div class="pricing-card">
+                    <h3>Старт</h3>
+                    <div class="price">990₽ <span>/месяц</span></div>
+                    <ul>
+                        <li>До 50 сотрудников</li>
+                        <li>Неограниченное число курсов</li>
+                        <li>Базовая аналитика</li>
+                        <li>Конструктор сертификатов</li>
+                        <li>Поддержка по почте</li>
+                    </ul>
+                    <a href="#" class="btn btn-outline">Выбрать тариф</a>
+                </div>
+                <div class="pricing-card" style="border: 2px solid var(--accent-color); position: relative;">
+                    <div style="position: absolute; top: -10px; left: 50%; transform: translateX(-50%); background: var(--accent-color); color: white; padding: 5px 15px; border-radius: 15px; font-size: 0.8rem;">ПОПУЛЯРНЫЙ</div>
+                    <h3>Бизнес</h3>
+                    <div class="price">2990₽ <span>/месяц</span></div>
+                    <ul>
+                        <li>До 500 сотрудников</li>
+                        <li>Расширенная аналитика</li>
+                        <li>Кастомизация под ваш бренд</li>
+                        <li>Интеграция с почтой</li>
+                        <li>Приоритетная поддержка</li>
+                    </ul>
+                    <a href="#" class="btn">Выбрать тариф</a>
+                </div>
+                <div class="pricing-card">
+                    <h3>Enterprise</h3>
+                    <div class="price">Индивидуально</div>
+                    <ul>
+                        <li>Неограниченное число сотрудников</li>
+                        <li>Персональная настройка</li>
+                        <li>API для интеграций</li>
+                        <li>Выделенный менеджер</li>
+                        <li>Обучение команды</li>
+                    </ul>
+                    <a href="#" class="btn btn-outline">Связаться с нами</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Футер -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>CourseForge</h3>
+                    <p>No-Code платформа для создания корпоративных академий и учебных центров.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Контакты</h3>
+                    <p>Email: info@courseforge.ru</p>
+                    <p>Телефон: +7 (495) 123-45-67</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Быстрые ссылки</h3>
+                    <p><a href="#" style="color: #ccc;">Документация</a></p>
+                    <p><a href="#" style="color: #ccc;">Блог</a></p>
+                    <p><a href="#" style="color: #ccc;">Политика конфиденциальности</a></p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 CourseForge. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+<script>
+        // Простой JavaScript для вкладок
+        document.addEventListener('DOMContentLoaded', function() {
+            const tabHeaders = document.querySelectorAll('.tab-header');
+            
+            tabHeaders.forEach(header => {
+                header.addEventListener('click', () => {
+                    // Убираем активный класс у всех заголовков и контента
+                    document.querySelectorAll('.tab-header').forEach(h => h.classList.remove('active'));
+                    document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+                    
+                    // Добавляем активный класс к выбранному заголовку
+                    header.classList.add('active');
+                    
+                    // Показываем соответствующий контент
+                    const tabId = header.getAttribute('data-tab');
+                    document.getElementById(tabId + '-content').classList.add('active');
+                });
+            });
+        });
+    </script>
+</body>
+</html>
+
